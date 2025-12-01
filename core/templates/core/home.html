@@ -1,0 +1,17 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Inicio | Cat Café Michimar{% endblock %}
+
+{% block content %}
+<section class="home mt-5 text-center">
+    <!-- Logo principal -->
+    <img src="{% static 'core/img/cafelogo.png' %}" alt="Logo Cat Café Michimar" class="mb-4" style="max-width:160px;">
+    <h1 class="mb-3">Bienvenido a Cat Café Michimar</h1>
+    <p class="lead">
+        Un rincón cálido y acogedor para amantes de los gatos y el café. Disfruta de momentos únicos rodeado de nuestros michis, deliciosos postres y el mejor café de especialidad. ¡Haz de tu día algo especial con nosotros!
+    </p>
+    <!-- Botón para ver la galería -->
+    <a href="{% url 'galeria' %}" class="btn" style="background:#e9b8a3; color:#fff; border-radius:20px; font-weight:bold; border:none;">Ver Galería</a>
+</section>
+{% endblock %}

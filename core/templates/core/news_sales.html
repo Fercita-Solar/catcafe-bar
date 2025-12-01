@@ -1,0 +1,27 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Noticias y Ofertas | Cat Cafe Michimar{% endblock %}
+
+{% block content %}
+<section class="mt-5">
+    <div class="row">
+        <div class="col-md-7">
+            <div class="p-4 rounded shadow" style="background: #fff7f0; border-left: 6px solid #e9b8a3;">
+                <h2 class="mb-3" style="font-size:2.2rem; color:#a85c3a;">Noticias</h2>
+                <ul style="font-size:1.2rem; color:#6d3c1e;">
+                    <li><strong>¡Nuevo michi en el café!</strong> Ven a conocer a Simba.</li>
+                    <li><strong>Próximo evento:</strong> Taller de adopción responsable, sábado 13 de septiembre.</li>
+                    <li><strong>¡Síguenos en redes sociales para más novedades!</strong></li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-5">
+            <div class="p-3 rounded shadow-sm border" style="background: #ffece2;">
+                <h3 class="mb-2" style="font-size:1.3rem; color:#a85c3a;">Oferta Semanal</h3>
+                <p style="font-size:1rem; color:#6d3c1e;">Esta semana: <strong>Café + pastel</strong> a precio especial. ¡No te lo pierdas!</p>
+                <img src="https://cdn.shopify.com/s/files/1/0607/5167/5547/files/el-gato-sagrado-birmano_600x600.jpg?v=1683735400" alt="Oferta Café" class="img-fluid rounded shadow" style="max-width:220px;">
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

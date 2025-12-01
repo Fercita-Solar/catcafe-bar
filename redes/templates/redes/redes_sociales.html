@@ -1,0 +1,5 @@
+{% for red in social_networks %}
+    <a href="{{ red.url }}" target="_blank">
+        <i class="{{ red.icono }}"></i> {{ red.nombre }}
+    </a>
+{% endfor %}

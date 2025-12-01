@@ -1,0 +1,47 @@
+{% extends 'core/base.html' %}
+{% block content %}
+
+<h1 class="text-center my-4">Menú del CatCafé ☕🐾</h1>
+
+<div class="container mb-4">
+  <form method="get" class="d-flex justify-content-center mb-3">
+    <select name="categoria" class="form-select w-auto mx-2">
+      <option value="">Todas las categorías</option>
+      {% for cat in categorias %}
+        <option value="{{ cat.id }}" {% if cat.id|stringformat:"s" == categoria_id %}selected{% endif %}>
+          {{ cat.nombre }}
+        </option>
+      {% endfor %}
+    </select>
+    <div class="form-check mx-2">
+      <input type="checkbox" name="disponibles" value="1" class="form-check-input" id="chkDisp">
+      <label for="chkDisp" class="form-check-label">Solo disponibles</label>
+    </div>
+    <button type="submit" class="btn btn-primary mx-2">Filtrar</button>
+  </form>
+</div>
+
+<div class="container">
+  <div class="row">
+    {% for producto in productos %}
+    <div class="col-md-4 mb-4">
+      <div class="card h-100 shadow-sm">
+        {% if producto.imagen %}
+        <img src="{{ producto.imagen.url }}" class="card-img-top" alt="{{ producto.nombre }}">
+        {% endif %}
+        <div class="card-body text-center">
+          <h5 class="card-title">{{ producto.nombre }}</h5>
+          <p class="card-text">{{ producto.descripcion }}</p>
+          <p class="fw-bold">${{ producto.precio }}</p>
+          <span class="badge bg-secondary">{{ producto.categoria.nombre }}</span>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <p class="text-center">No hay productos disponibles 😿</p>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}
+

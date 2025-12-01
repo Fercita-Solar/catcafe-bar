@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cat Café Michimar</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+<body class="d-flex flex-column min-vh-100" style="background-color: var(--color-sand-beige, #faf3e8);">
+
+    <nav class="navbar navbar-expand-lg navbar-light shadow-sm py-3" style="background-color: var(--color-pink-barbie, #fde2e8);">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{% url 'home' %}" style="color: var(--color-dark-text, #5c3c44);">
+                🐾 Cat Café Michimar
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'quienes_somos' %}">Quiénes Somos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'news_sales' %}">Noticias</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'galeria' %}">Galería</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'menu_from_api' %}">Menú Dinámico</a></li> 
+                    <li class="nav-item"><a class="nav-link active" href="{% url 'contact' %}">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container flex-grow-1 mt-5">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="text-center py-4 mt-auto" style="background-color: var(--color-pink-barbie, #fde2e8);">
+        <p class="mb-1 fw-bold" style="color: var(--color-dark-text, #5c3c44);">© 2025 Cat Café Michimar. Todos los derechos reservados.</p>
+        
+        {% if redes_sociales %}
+            <div class="social-links mt-2">
+                {% for red in redes_sociales %}
+                    <a href="{{ red.url }}" target="_blank" class="mx-2" style="color: var(--color-rose-dust, #f0b4c2); text-decoration: none; font-size: 1.25rem;">
+                        {{ red.nombre }} 
+                    </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p style="color: var(--color-dark-text, #5c3c44);">Síguenos en nuestras redes sociales para más gatitos y café 🐱☕🌸</p>
+        {% endif %}
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

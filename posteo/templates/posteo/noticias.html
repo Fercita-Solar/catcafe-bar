@@ -1,0 +1,37 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Noticias | Cat Café Michimar{% endblock %}
+
+{% block content %}
+<h2 class="mb-4 text-center">Noticias del Café</h2>
+<div class="row">
+    {% for n in noticias %}
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm">
+                {% if n.imagen %}
+                <img src="{{ n.imagen.url }}" class="card-img-top" alt="foto noticia" style="height:200px;object-fit:cover;">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ n.titulo }}</h5>
+                    <p class="card-text">{{ n.detalle|truncatewords:25 }}</p>
+                    <small class="text-muted">Publicado: {{ n.created|date:"d M Y H:i" }}</small>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p>No hay noticias todavía.</p>
+    {% endfor %}
+</div>
+
+<!-- PAGINACIÓN -->
+<div class="d-flex justify-content-center align-items-center gap-3 mt-4">
+    {% if noticias.has_previous %}
+        <a href="?page={{ noticias.previous_page_number }}" class="btn btn-outline-secondary">Anterior</a>
+    {% endif %}
+    <span>Página {{ noticias.number }} de {{ noticias.paginator.num_pages }}</span>
+    {% if noticias.has_next %}
+        <a href="?page={{ noticias.next_page_number }}" class="btn btn-outline-secondary">Siguiente</a>
+    {% endif %}
+</div>
+{% endblock %}

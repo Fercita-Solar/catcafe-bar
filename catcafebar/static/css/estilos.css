@@ -1,0 +1,38 @@
+/* static/css/estilos.css */
+
+:root {
+    /* Rosa pálido (base principal) */
+    --color-pink-barbie: #fde2e8; /* Un rosa muy claro, casi blanco */
+    
+    /* Palo rosa (énfasis, botones) */
+    --color-rose-dust: #f0b4c2; /* Rosa suave */
+    
+    /* Arena/Beige (fondo y texto secundario) */
+    --color-sand-beige: #faf3e8; /* Un beige muy claro, cremoso */
+    
+    /* Texto principal */
+    --color-dark-text: #5c3c44; 
+}
+
+/* Aplicar la paleta */
+body {
+    background-color: var(--color-sand-beige); /* Fondo general beige */
+    color: var(--color-dark-text);
+}
+
+.bg-rose { /* Clase para NAVBAR o FOOTER */
+    background-color: var(--color-pink-barbie) !important;
+}
+
+.text-rose { /* Clase para textos y logos */
+    color: var(--color-rose-dust) !important;
+}
+
+.btn-custom { /* Botones principales */
+    background-color: var(--color-rose-dust);
+    color: white;
+    border: none;
+}
+.btn-custom:hover {
+    background-color: var(--color-dark-text);
+}

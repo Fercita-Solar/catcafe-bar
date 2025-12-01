@@ -1,0 +1,35 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Quiénes Somos{% endblock %}
+
+{% block content %}
+<div class="row mt-5">
+    <div class="col-md-8">
+        <section class="about p-4 rounded shadow" style="background: #fff7f0; border-left: 6px solid #e9b8a3;">
+            <h2 class="mb-3" style="color:#a85c3a;">Quiénes Somos</h2>
+            <p class="lead" style="color:#6d3c1e;">
+                En <span style="font-weight:bold; color:#e9b8a3;">Cat Café Michimar</span>, cada momento es especial cuando lo compartes con amigos peludos. Somos un espacio acogedor y alegre donde el amor por los gatos y el buen café se unen para crear experiencias únicas. Relájate, disfruta de deliciosos postres y conoce a nuestros michis en un ambiente lleno de cariño y buena energía.<br>
+                <span style="font-size:1.1rem; color:#a85c3a;">¡Te esperamos con los brazos abiertos y muchas ronroneos!</span>
+            </p>
+        </section>
+    </div>
+    <div class="col-md-4">
+        <section class="why-we-do-it p-4 rounded shadow" style="background: #e9b8a3; border-right: 6px solid #fff7f0; transition: box-shadow 0.3s;">
+            <h2 class="mb-3" style="color:#fff7f0;">¿Por qué lo hacemos?</h2>
+            <p class="lead" style="color:#fff;">
+                Lo hacemos por el amor y el respeto a los gatos, y el placer de beber café en la compañía de felinos tranquilos y hermosos.
+            </p>
+        </section>
+    </div>
+</div>
+<style>
+    .why-we-do-it:hover {
+        box-shadow: 0 0 20px #a85c3a;
+        background: #a85c3a;
+    }
+    .why-we-do-it:hover h2,
+    .why-we-do-it:hover p {
+        color: #e9b8a3 !important;
+    }
+</style>
+{% endblock %}

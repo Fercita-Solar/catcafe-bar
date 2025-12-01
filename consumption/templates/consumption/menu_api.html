@@ -1,0 +1,66 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="api-menu-section">
+    <h1 class="text-center mb-4">Nuestro Menú de Café (Datos Dinámicos de la API) ☕🐾</h1>
+
+    {% if error_message %}
+        <div class="alert alert-danger" role="alert">
+            <h4 class="alert-heading">¡Error de Conexión!</h4>
+            <p>{{ error_message }}</p>
+            <hr>
+            <p class="mb-0">Asegúrate de que el servidor esté corriendo y la URL de la API sea correcta: 
+                <a href="http://127.0.0.1:8000/api/menu/" target="_blank">/api/menu/</a>
+            </p>
+        </div>
+    {% elif menu_items %}
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="bg-rose-dust text-white">
+                    <tr>
+                        <th>Producto</th>
+                        <th>Precio</th>
+                        <th>Categoría</th>
+                        <th>Disponible</th>
+                        <th>Filtros Dietéticos</th> 
+                        <th>Vegana</th>
+                        <th>Alérgenos</th>
+                        <th>Puntuación Gato</th>
+                        <th>Detalle</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in menu_items %} 
+                    <tr>
+                        <td><strong>{{ item.name }}</strong></td>
+                        <td>${{ item.price }}</td>
+                        <td>{{ item.category }}</td>
+                        <td>{% if item.is_available %}✅ Sí{% else %}❌ No{% endif %}</td>
+                        
+                        <td>
+                            {% for tag in item.tags %}
+                                <span class="badge" style="background-color: #f0b4c2; color: #5c3c44; margin-right: 5px;">
+                                    {{ tag.name }}
+                                </span>
+                            {% empty %}
+                                N/A
+                            {% endfor %}
+                        </td>
+                        
+                        <td>{% if item.is_vegan %}🌱 Sí{% else %}❌ No{% endif %}</td>
+                        <td>{{ item.allergen_info|default:"Ninguno" }}</td>
+                        <td>{{ item.cat_rating }}/10</td>
+                        <td>{{ item.description|truncatechars:30 }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center">
+            <p class="mb-0">Aún no se han cargado elementos en el menú dinámico. Por favor, agregue ítems desde el panel /admin.</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "core/base.html" %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% block content %}
+<section class="contact-section py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            
+            {% if messages %}
+                <div class="messages mb-4">
+                    {% for message in messages %}
+                        <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %}" role="alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="card shadow-lg" style="border: 2px solid #f0b4c2; border-radius: 15px; background-color: #faf3e8;">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-4" style="color: #5c3c44; font-weight: bold;">💌 Deja tu mensaje ronroneante</h2>
+                    
+                    <form method="post" action="">
+                        {% csrf_token %}
+                        {{ form|crispy }} 
+                        
+                        <button type="submit" class="btn btn-block w-100 mt-4 btn-custom" 
+                                style="background-color: #f0b4c2; color: white; font-weight: bold; border-radius: 10px; padding: 10px;">
+                            Enviar Mensaje 🐾
+                        </button>
+                    </form>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

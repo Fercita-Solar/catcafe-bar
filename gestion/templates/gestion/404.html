@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>¡Ups! Página no encontrada 😿</title>
+    <style>
+        body {
+            background-color: #ffe6f0;
+            color: #333;
+            font-family: "Comic Sans MS", cursive, sans-serif;
+            text-align: center;
+            padding: 50px;
+        }
+        img {
+            width: 250px;
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+        a {
+            display: inline-block;
+            margin-top: 30px;
+            background-color: #ffb6c1;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a:hover {
+            background-color: #ff69b4;
+        }
+        /* pequeños sakura petals */
+        .petal {
+            position: fixed;
+            width: 18px;
+            height: 18px;
+            background: radial-gradient(circle at 30% 30%, #ffd0e6, #ff9fc9);
+            border-radius: 50% 50% 40% 40%;
+            opacity: 0.9;
+            animation: float 8s infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(-30vh) rotate(0deg); left:10%; }
+            50%{ transform: translateY(10vh) rotate(180deg); left:60%; }
+            100%{ transform: translateY(60vh) rotate(360deg); left:90%; opacity:0.2;}
+        }
+    </style>
+</head>
+<body>
+    <h1>¡Miau! Página no encontrada 🐾</h1>
+    <p>Quizás uno de nuestros gatitos saltó sobre el teclado...</p>
+    <img src="https://i.imgur.com/UnK3t5G.png" alt="Gatito triste">
+    <p><a href="/">Volver al inicio</a></p>
+    
+    <!-- pétalos decorativos (estáticos con pequeñas variaciones) -->
+    <div class="petal" style="left:5%; top:-5%; animation-duration:9s;"></div>
+    <div class="petal" style="left:25%; top:-10%; animation-duration:7s;"></div>
+    <div class="petal" style="left:45%; top:-6%; animation-duration:8s;"></div>
+    <div class="petal" style="left:70%; top:-8%; animation-duration:10s;"></div>
+</body>
+</html>
