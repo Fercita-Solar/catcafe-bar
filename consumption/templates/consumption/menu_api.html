@@ -3,21 +3,91 @@
 
 {% block content %}
 <section class="api-menu-section">
-    <h1 class="text-center mb-4">Nuestro Menú de Café (Datos Dinámicos de la API) ☕🐾</h1>
+    <h1 class="text-center mb-4">Nuestro Menú de Café ☕🐾</h1>
+
+    {# --- ESTILOS SOLO PARA ESTA TABLA --- #}
+    <style>
+      .api-menu-section .table {
+          background-color: #fffdf7;
+          border-radius: 12px;
+          overflow: hidden;
+          font-size: 0.9rem;
+      }
+
+      .api-menu-section th,
+      .api-menu-section td {
+          vertical-align: middle;
+      }
+
+      .api-menu-section thead {
+          background-color: #f3c6d4;
+          color: #4b3b2a;
+      }
+
+      .tag-badge {
+          background-color: #f0b4c2;
+          color: #5c3c44;
+          margin-right: 5px;
+          border-radius: 999px;
+          padding: 0.15rem 0.5rem;
+          font-size: 0.75rem;
+      }
+
+      /* --- Detalle desplegable --- */
+      details.detalle-menu {
+          display: block;
+          max-width: 260px;
+      }
+
+      details.detalle-menu summary {
+          cursor: pointer;
+          color: #4b305f;
+          font-weight: 600;
+          list-style: none;
+      }
+
+      /* ocultar marcador feo por defecto */
+      details.detalle-menu summary::-webkit-details-marker {
+          display: none;
+      }
+      details.detalle-menu summary::marker {
+          content: "";
+      }
+
+      details.detalle-menu summary::before {
+          content: "+ ";
+          font-weight: 700;
+          color: #4b305f;
+      }
+
+      details.detalle-menu[open] summary::before {
+          content: "− ";
+      }
+
+      details.detalle-menu p {
+          margin: 0.35rem 0 0;
+          padding: 0.4rem 0.6rem;
+          background-color: #fffaf0;
+          border-radius: 8px;
+          border: 1px solid #f3d4a8;
+          color: #4b3b2a;
+      }
+    </style>
 
     {% if error_message %}
         <div class="alert alert-danger" role="alert">
             <h4 class="alert-heading">¡Error de Conexión!</h4>
             <p>{{ error_message }}</p>
             <hr>
-            <p class="mb-0">Asegúrate de que el servidor esté corriendo y la URL de la API sea correcta: 
+            <p class="mb-0">
+                Asegúrate de que el servidor esté corriendo y la URL de la API sea correcta: 
                 <a href="http://127.0.0.1:8000/api/menu/" target="_blank">/api/menu/</a>
             </p>
         </div>
     {% elif menu_items %}
         <div class="table-responsive">
             <table class="table table-striped table-hover">
-                <thead class="bg-rose-dust text-white">
+                <thead>
                     <tr>
                         <th>Producto</th>
                         <th>Precio</th>
@@ -32,34 +102,43 @@
                 </thead>
                 <tbody>
                     {% for item in menu_items %} 
-                    <tr>
-                        <td><strong>{{ item.name }}</strong></td>
-                        <td>${{ item.price }}</td>
-                        <td>{{ item.category }}</td>
-                        <td>{% if item.is_available %}✅ Sí{% else %}❌ No{% endif %}</td>
-                        
-                        <td>
-                            {% for tag in item.tags %}
-                                <span class="badge" style="background-color: #f0b4c2; color: #5c3c44; margin-right: 5px;">
-                                    {{ tag.name }}
-                                </span>
-                            {% empty %}
-                                N/A
-                            {% endfor %}
-                        </td>
-                        
-                        <td>{% if item.is_vegan %}🌱 Sí{% else %}❌ No{% endif %}</td>
-                        <td>{{ item.allergen_info|default:"Ninguno" }}</td>
-                        <td>{{ item.cat_rating }}/10</td>
-                        <td>{{ item.description|truncatechars:30 }}</td>
-                    </tr>
+                        <tr>
+                            <td><strong>{{ item.name }}</strong></td>
+                            <td>${{ item.price }}</td>
+                            <td>{{ item.category }}</td>
+                            <td>{% if item.is_available %}✅ Sí{% else %}❌ No{% endif %}</td>
+        
+                            <td>
+                                {% for tag in item.tags %}
+                                    <span class="tag-badge">
+                                        {{ tag.name }}
+                                    </span>
+                                {% empty %}
+                                    N/A
+                                {% endfor %}
+                            </td>
+        
+                            <td>{% if item.is_vegan %}🌱 Sí{% else %}❌ No{% endif %}</td>
+                            <td>{{ item.allergen_info|default:"Ninguno" }}</td>
+                            <td>{{ item.cat_rating }}/10</td>
+
+                            <td>
+                                <details class="detalle-menu">
+                                    <summary>Ver detalle</summary>
+                                    <p>{{ item.description|default:"Sin descripción adicional" }}</p>
+                                </details>
+                            </td>
+                        </tr>
                     {% endfor %}
                 </tbody>
             </table>
         </div>
     {% else %}
         <div class="alert alert-info text-center">
-            <p class="mb-0">Aún no se han cargado elementos en el menú dinámico. Por favor, agregue ítems desde el panel /admin.</p>
+            <p class="mb-0">
+                Aún no se han cargado elementos en el menú dinámico. 
+                Por favor, agregue ítems desde el panel /admin.
+            </p>
         </div>
     {% endif %}
 </section>
